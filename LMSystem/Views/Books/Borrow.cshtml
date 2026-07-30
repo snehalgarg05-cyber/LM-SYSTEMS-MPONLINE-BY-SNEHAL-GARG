@@ -1,0 +1,37 @@
+@model BorrowRecord
+@{
+    ViewData["Title"] = "Borrow Book";
+}
+<h2 class="mb-4">Borrow Book</h2>
+<div class="panel p-4" style="max-width:600px;">
+    <div class="mb-3">
+        <div class="fw-semibold">@Model.Book?.Title</div>
+        <div class="text-muted-soft small">@Model.Book?.Author</div>
+    </div>
+    <form asp-action="Borrow" method="post">
+        <input type="hidden" asp-for="BookId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="BorrowerName" class="form-label"></label>
+            <input asp-for="BorrowerName" class="form-control" />
+            <span asp-validation-for="BorrowerName" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BorrowerPhone" class="form-label"></label>
+            <input asp-for="BorrowerPhone" class="form-control" />
+            <span asp-validation-for="BorrowerPhone" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BorrowerEmail" class="form-label"></label>
+            <input asp-for="BorrowerEmail" class="form-control" />
+            <span asp-validation-for="BorrowerEmail" class="text-danger small"></span>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-arrow-left-right me-1"></i>Confirm Borrow</button>
+            <a asp-action="Details" asp-route-id="@Model.BookId" class="btn btn-outline-light">Cancel</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

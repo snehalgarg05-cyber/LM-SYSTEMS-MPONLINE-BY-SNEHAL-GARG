@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="panel p-5 text-center">
+    <i class="bi bi-exclamation-triangle display-3 d-block mb-3 text-warning"></i>
+    <h2>An error occurred</h2>
+    @if (Model.ShowRequestId)
+    {
+        <p class="text-muted-soft">Request ID: <code>@Model.RequestId</code></p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Go Home</a>
+</div>

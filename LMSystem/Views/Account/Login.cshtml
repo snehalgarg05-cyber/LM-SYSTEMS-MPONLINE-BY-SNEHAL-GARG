@@ -1,0 +1,35 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+<div class="auth-shell">
+    <div class="panel auth-card p-4 shadow-lg">
+        <div class="text-center mb-4">
+            <i class="bi bi-journal-bookmark-fill display-4 text-primary"></i>
+            <h3 class="mt-2 mb-0">Library Management</h3>
+            <small class="text-muted-soft">Sign in to manage your library</small>
+        </div>
+        <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label"></label>
+                <input asp-for="Username" class="form-control" placeholder="admin" autofocus />
+                <span asp-validation-for="Username" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" placeholder="********" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Login
+            </button>
+        </form>
+        <p class="text-center text-muted-soft small mt-3 mb-0">
+            Default admin credentials:<br /><code>admin / Admin@123</code>
+        </p>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

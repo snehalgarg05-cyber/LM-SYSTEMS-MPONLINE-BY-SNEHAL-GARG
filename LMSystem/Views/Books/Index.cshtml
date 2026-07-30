@@ -1,0 +1,79 @@
+@model IEnumerable<Book>
+@{
+    ViewData["Title"] = "Library";
+}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+    <div>
+        <h2 class="mb-1">Library</h2>
+        <p class="text-muted-soft mb-0">Browse the full book catalog.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add New Book</a>
+</div>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="input-group" style="max-width:420px;">
+        <span class="input-group-text bg-transparent border-secondary text-muted-soft"><i class="bi bi-search"></i></span>
+        <input type="text" name="search" value="@ViewData["CurrentSearch"]" class="form-control" placeholder="Search by title, author or ISBN" />
+        <button class="btn btn-outline-light" type="submit">Search</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="panel p-4 text-center text-muted-soft">
+        <i class="bi bi-journal-x display-5 d-block mb-2"></i>
+        No books found.
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var book in Model)
+        {
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <div class="book-card">
+                    <div class="book-cover">
+                        @if (!string.IsNullOrEmpty(book.ImageUrl))
+                        {
+                            <img src="@book.ImageUrl" alt="@book.Title cover" onerror="this.onerror=null;this.src='/images/placeholder-book.svg';" />
+                        }
+                        else
+                        {
+                            <img src="/images/placeholder-book.svg" alt="@book.Title cover" />
+                        }
+                    </div>
+                    <div class="p-3">
+                        <h6 class="mb-1 text-truncate" title="@book.Title">@book.Title</h6>
+                        <div class="text-muted-soft small mb-2">@book.Author</div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-muted-soft small">@book.Category</span>
+                            @if (book.IsAvailable)
+                            {
+                                <span class="badge badge-available">Available</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-borrowed">Borrowed</span>
+                            }
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Details" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-light flex-fill">Details</a>
+                            @if (book.IsAvailable)
+                            {
+                                <a asp-action="Borrow" asp-route-id="@book.BookId" class="btn btn-sm btn-primary flex-fill">Borrow</a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-secondary flex-fill" disabled>Borrowed</button>
+                            }
+                        </div>
+                        <div class="d-flex gap-2 mt-2">
+                            <a asp-action="Edit" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-warning flex-fill">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@book.BookId" class="btn btn-sm btn-outline-danger flex-fill">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
